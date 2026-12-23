@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Khang Nguyen Duy</title>
+<meta name="description" content="Khang Nguyen Duy, frontend developer in Ho Chi Minh City. React, TypeScript and real-time dashboards.">
+<link rel="canonical" href="https://duykh4nq.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://duykh4nq.github.io/">
+<meta property="og:title" content="Khang Nguyen Duy, Frontend Developer">
+<meta property="og:description" content="React, TypeScript and real-time dashboards.">
+<meta property="og:image" content="https://duykh4nq.github.io/portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f1733'/%3E%3Cpath d='M9 7h4v7l6-7h5l-7 8 7 10h-5l-5-7-1 1v6H9z' fill='%23ffb938'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Big+Shoulders+Display:wght@800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1f1733;--paper:#fffaf1;--sky:#c3e6ee;--teal:#0c4650;--mango:#ffb938;--guava:#ffc4b8;--red:#f0443a;--caps:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--gut:max(4.5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#241a4d}
+body{margin:0;color:var(--ink);font:17px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--caps);font-weight:800;text-transform:uppercase;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(46px,6.6vw,96px)}
+h3{font-size:30px;line-height:1.05}
+a{color:inherit;text-underline-offset:4px}
+svg{display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.small{font-size:14px}
+.band{position:relative;padding:clamp(56px,8vw,120px) var(--gut)}
+.in{max-width:1320px;margin:auto}
+
+/* The city sits behind the page; sections marked data-open let it through */
+.city{position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;background:linear-gradient(#1c1650,#b04d83 52%,#ff9a5c 63%,#2a1c55 64%,#0d1730)}
+.c3d{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.on>.c3d{opacity:1}.on>svg,.stage.on img{visibility:hidden}
+[data-open]{color:var(--paper)}
+
+header{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;padding:14px var(--gut);color:var(--paper)}
+.day header{color:var(--ink)}
+.brand{font:800 27px/1 var(--caps);text-transform:uppercase;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:6px}
+nav a{padding:10px 12px;min-height:44px;font-size:16px;font-weight:500;text-decoration:none}
+nav a:hover{text-decoration:underline}
+
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:120px var(--gut) clamp(24px,4vh,44px)}
+.hero>div{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,370px);gap:28px clamp(32px,6vw,96px);align-items:end}
+h1{font-size:clamp(38px,5vw,72px)}
+.keep{white-space:nowrap}
+.hero p{margin-top:12px;max-width:56ch}
+.clock{visibility:hidden}.has3d .clock{visibility:visible}
+.clock div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.clock output{font:800 44px/1 var(--caps);font-variant-numeric:tabular-nums}
+.clock input{appearance:none;-webkit-appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:grab}
+.clock input::-webkit-slider-runnable-track{height:14px;border:2px solid var(--paper);border-radius:9px;background:var(--hours)}
+.clock input::-moz-range-track{height:10px;border:2px solid var(--paper);border-radius:9px;background:var(--hours)}
+.clock input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border:0;border-radius:50%;background:#ffdf7e;box-shadow:0 0 18px #ffdf7e}
+.clock input::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:50%;background:#ffdf7e;box-shadow:0 0 18px #ffdf7e}
+.clock{--hours:linear-gradient(90deg,#1c1650 19%,#ffb199 25%,#7cc8e0 34%,#7cc8e0 64%,#ff9a5c 73%,#b04d83 79%,#1c1650 86%)}
+.clock button{border:0;background:none;color:inherit;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0}
+
+.about{background:var(--sky);overflow:hidden}
+.about .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:32px clamp(16px,2.5vw,40px);align-items:center}
+.about .say p{margin-top:20px}
+.stage{position:relative;aspect-ratio:4/5}
+.stage img{display:block;width:82%;margin:auto;height:auto;border-radius:12px}
+.calls li{position:relative;padding:16px 0 16px 52px}
+.calls li::before{content:"";position:absolute;left:-28px;top:31px;width:66px;height:3px;background:var(--ink)}
+.calls p{margin-top:6px}
+
+.demo{background:var(--teal);color:var(--paper);padding-bottom:clamp(110px,13vw,190px)}
+.demo .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:36px clamp(24px,3vw,56px);align-items:center}
+.demo h2{font-size:clamp(46px,5.6vw,82px)}
+.demo .side>p{margin-top:18px}
+.plan{position:relative;aspect-ratio:7/5}
+.plan .c3d{touch-action:pan-y;cursor:grab}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px;min-height:50px}
+#state{font:800 28px/1 var(--caps);text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{min-height:46px;padding:8px 14px;border:2px solid var(--paper);border-radius:10px;background:none;color:inherit;font:800 20px/1 var(--caps);cursor:pointer}
+.chips button:hover{background:#ffffff22}
+.chips button[aria-pressed=true]{background:#cf2f26;border-color:#cf2f26;color:#fff}
+#log{margin-top:18px;height:130px;overflow:hidden;font-size:14px;font-variant-numeric:tabular-nums}
+#log li{display:grid;grid-template-columns:72px 48px minmax(0,1fr);gap:8px;line-height:26px;white-space:nowrap}
+#log .a{color:#ffb3a8;font-weight:600}
+.dev{cursor:pointer}.dev .dot{fill:#1f1733;stroke:#fff;stroke-width:3}.dev text{fill:#1f1733;font:600 14px sans-serif}.dev .ring{fill:none}.dev.on .dot{fill:#d42f1a}.dev.on .ring{fill:#d42f1a40;stroke:#d42f1a;stroke-width:2}
+.roofs{position:absolute;left:0;bottom:-1px;height:clamp(34px,5vw,70px);fill:var(--mango)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:2px solid currentColor;border-radius:12px;background:none;color:inherit;font:800 21px/1 var(--caps);text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffffff22}
+.btn.main{background:var(--mango);border-color:var(--mango);color:var(--ink)}
+.btn.main:hover{background:#ffcb66}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+.work{background:var(--mango);padding-top:clamp(40px,5vw,72px)}
+.head{display:flex;flex-wrap:wrap;gap:12px 48px;align-items:end;justify-content:space-between}
+.head p{max-width:36ch}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
+.shelf article{display:flex;flex-direction:column}
+.shelf article>:not(.pic){margin-right:clamp(16px,2vw,32px)}
+.pic{position:relative;aspect-ratio:6/5;border-bottom:8px solid var(--ink)}
+.pic svg{position:absolute;bottom:24px;width:88%}
+.shelf h3{margin-top:22px;font-size:34px}
+.shelf p{margin-top:8px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:4px;list-style:none}
+summary::-webkit-details-marker{display:none}
+details li{padding:9px 0;border-top:2px solid #1f173330;font-size:15px}
+
+.years article{min-height:125vh;display:flex;align-items:flex-end;padding:14vh var(--gut) 5vh}
+.years article>div{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,4vw,64px);align-items:end}
+.year{font:800 clamp(130px,25vw,390px)/.76 var(--caps);letter-spacing:-.01em}
+.card{background:#1f1733f2;border-radius:18px;padding:clamp(22px,2.4vw,36px)}
+.card h3{font-size:clamp(32px,3.2vw,46px)}
+.card h4{font:800 23px/1.1 var(--caps);text-transform:uppercase;color:var(--mango);margin:20px 0 4px}
+.card ul{margin-top:12px;font-size:15.5px;line-height:1.5}
+.card li{padding:7px 0 7px 20px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:14px;width:9px;height:9px;background:var(--mango)}
+
+.know{background:var(--guava)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,3.5vw,56px);margin-top:44px}
+.skills dt{font:800 27px/1.05 var(--caps);text-transform:uppercase;border-top:5px solid var(--ink);padding-top:12px}
+.skills dd{margin-top:6px}
+
+.end{min-height:112vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--gut) 20px}
+.end .mail{font-size:clamp(18px,2vw,24px);margin-top:12px;overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin-top:36px;font-size:14px}
+
+@media(max-width:1000px){
+ .about .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .calls{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+ .calls li{padding:14px 0 0;border-top:3px solid var(--ink)}.calls li::before{display:none}
+ .demo .in{grid-template-columns:minmax(0,1fr)}
+ .shelf{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+ .pic{aspect-ratio:5/4}
+ .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){.hero>div{grid-template-columns:minmax(0,1fr)}.clock{max-width:460px}}
+@media(max-width:760px){
+ .years article>div{grid-template-columns:minmax(0,1fr)}
+ .year{font-size:42vw}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ header{flex-wrap:wrap}.brand{width:100%}nav{width:100%;justify-content:space-between;margin:2px -4px 0}nav a{padding:10px 4px;font-size:15px}
+ .about .in,.calls,.shelf,.skills{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+<script defer src="city.js"></script>
+<script defer src="scene.js"></script>
+</head>
+<body>
+<div class="city"></div>
+<header>
+  <a class="brand" href="#home">Khang Nguyen Duy</a>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<section class="hero" id="home" data-open><div>
+  <div><h1>Frontend developer for <span class="keep">real-time</span> dashboards</h1>
+    <p>Hi, I’m Khang. I build data-heavy web applications in React and TypeScript, from live monitoring and alarm screens to location tracking.</p></div>
+  <div class="clock"><div><label for="hour" id="hourlabel">In Cà Mau it’s now</label><output id="time" for="hour"></output></div>
+    <input id="hour" type="range" min="0" max="1439" step="1">
+    <div><span class="small">Drag the sun to change the time</span><button type="button" id="now" hidden>Back to now</button></div></div>
+</div></section>
+
+<section class="band about" id="about"><div class="in">
+  <div class="say"><h2>Built for data that keeps moving</h2>
+    <p>I have 4+ years of experience as a frontend developer. I have built monitoring and alarm interfaces for an IoT platform, and location tracking for a device-safety application.</p>
+    <p>I now build Kintone plug-ins at Cybozu Vietnam, working closely with backend and QA teams in Scrum.</p></div>
+  <div class="stage"><img src="portrait.jpg" width="680" height="850" alt="Portrait of Khang Nguyen Duy"></div>
+  <ul class="calls">
+    <li><h3>Real-time interfaces</h3><p>Device status, events and alarms over WebSocket, tuned for high-frequency updates.</p></li>
+    <li><h3>Charts and canvas</h3><p>Chart.js trends, customizable dashboards and floor-plan overlays with React-Konva.</p></li>
+    <li><h3>Shared components</h3><p>Reusable UI and a plug-in design system used across projects.</p></li>
+    <li><h3>AI workflow</h3><p>Claude skills and Figma MCP integrations that automate parts of development.</p></li>
+  </ul>
+</div></section>
+
+<section class="band demo" id="demo"><div class="in">
+  <div class="side"><h2>Raise an alarm yourself</h2>
+    <p>This is the kind of interface I have built for work. Devices move, events are logged as they happen, and alarms wait for someone to respond. Drag the building to rotate it.</p>
+    <div class="top"><span id="state" role="status"></span><button class="btn main" id="ack" type="button">Acknowledge</button></div>
+    <div class="chips" id="chips" role="group" aria-label="Raise an alarm on a device"></div>
+    <ol id="log" aria-label="Event log"></ol>
+    <p class="small" style="margin-top:8px">Simulated data.</p></div>
+  <div class="plan"><svg id="plan" viewBox="0 0 560 400" role="group" aria-label="Simulated floor plan with five moving devices">
+      <path d="M20 20H540V380H20Z" fill="#efe8dc"/>
+      <path d="M20 180H540V230H20Z" fill="#e2d7c4"/>
+      <path d="M20 20H540V380H20ZM20 180H100M140 180H280M320 180H440M480 180H540M20 230H80M120 230H250M290 230H430M470 230H540M220 20V180M380 20V180M180 230V380M360 230V380" fill="none" stroke="#4a443b" stroke-width="5"/>
+      <g fill="#cdbfa7"><path d="M36 36h16v90H36zM184 36h20v90h-20zM240 36h50v20h-50zM400 140h30v24h-30zM500 40h26v60h-26zM36 246h26v44H36zM200 250h30v20h-30zM315 335h30v30h-30zM376 246h30v30h-30z"/></g>
+      <g fill="#6b6253" font-size="14" font-family="Red Hat Text, sans-serif"><text x="62" y="46">Warehouse</text><text x="302" y="46">Lab</text><text x="396" y="46">Office</text><text x="36" y="370">Loading bay</text><text x="196" y="370">Canteen</text><text x="376" y="370">Control room</text></g>
+      <g id="devs"></g>
+    </svg></div>
+</div><svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" class="roofs"><path d="M0 60V34h40V20h34v-8h22v8h30v22h46V26h52v14h28V8h14V0h8v8h16v30h60V22h44v16h38V14h50v22h34V28h60v12h30V16h26V6h20v10h30v24h52V24h44v14h36V10h34v26h48V20h26v18h58V30h40V12h22V4h10v8h24v26h44V22h50v16h42V60z"/></svg></section>
+
+<section class="band work" id="work"><div class="in">
+  <div class="head"><h2>Selected work</h2><p>Four products from an IoT platform to an online shop. The 3D models are illustrations, not screenshots.</p></div>
+  <div class="shelf">
+  <article><div class="pic" data-model="monitor" data-label="3D model of a monitor showing a dashboard with one red alarm tile"><svg viewBox="0 0 600 360" class="flat" aria-hidden="true"><path fill="#b9b4ab" d="M0 0h600v360H0z"/><path fill="#9d978c" d="M0 290h600v70H0z"/><path fill="#7d776d" d="M80 318h470l30 16H110z"/><path fill="#101012" d="M262 270h76l12 52H250z"/><rect x="70" y="34" width="460" height="250" rx="10" fill="#101012"/><rect x="80" y="44" width="440" height="230" fill="#232327"/>
+      <path fill="#151517" d="M80 44h46v230H80z"/><g fill="#55555c"><circle cx="103" cy="68" r="8"/><path d="M95 96h16v4H95zM95 116h16v4H95zM95 136h16v4H95z"/></g>
+      <g fill="#323238"><path d="M140 58h84v50h-84zM234 58h84v50h-84zM328 58h84v50h-84zM140 118h272v142H140zM422 118h84v142h-84z"/></g><path fill="#d42f1a" d="M422 58h84v50h-84z"/>
+      <g fill="#f4f3f1" font-family="Red Hat Display, sans-serif" font-size="22"><text x="150" y="90">128</text><text x="244" y="90">121</text><text x="338" y="90">6</text><text x="432" y="90">1</text></g>
+      <path d="M140 226l30-14 30 8 30-34 30 14 30-30 30 18 30-38 30 20 32-24V260H140z" fill="#cdb08340"/><path d="M140 226l30-14 30 8 30-34 30 14 30-30 30 18 30-38 30 20 32-24" fill="none" stroke="#cdb083" stroke-width="4"/>
+      <g fill="#cdb083"><path d="M434 220h12v30h-12zM454 190h12v60h-12zM474 206h12v44h-12z"/></g></svg></div><h3>T-Connect</h3><p>IoT monitoring and alarm platform with remote configuration, camera/AI integration and maintenance management.</p><p class="small">TypeScript, React, Ant Design, WebSocket, Chart.js, Redux Toolkit, React-Konva</p><details><summary>What I did</summary><ul><li>Built monitoring and alarm screens that stream device status and events over WebSocket.</li><li>Built Chart.js charts for device status and alarm trends, updated in real time.</li><li>Developed customizable dashboard views and interactive canvas layouts with React-Konva.</li><li>Defined request and response contracts with the backend team.</li><li>Optimized rendering of high-frequency updates to keep the interface responsive.</li><li>Team of 5, 11/2022 to 2024.</li></ul></details></article>
+  <article><div class="pic" data-model="tracking" data-label="3D floor plan with a dotted trail leading to a red map pin"><svg viewBox="0 0 600 360" class="flat" aria-hidden="true"><path fill="#8f7750" d="M0 0h600v360H0z"/><path fill="#7a6442" d="M0 250L600 90v270H0z"/><path fill="#0003" d="M100 110l400-50 40 220-400 56z"/><path fill="#efe8dc" d="M80 90l400-50 40 220-400 56z"/>
+      <path d="M80 90l400-50 40 220-400 56zM214 73l17 98M347 57l17 96M102 190l100-14M262 167l70-9M392 150l107-15M298 163l22 124" fill="none" stroke="#4a443b" stroke-width="6"/>
+      <path d="M140 270l60-50 40-28 110-18 70-40 20-40" fill="none" stroke="#d42f1a" stroke-width="5" stroke-dasharray="3 13" stroke-linecap="round"/>
+      <circle cx="140" cy="270" r="9" fill="#1c1c1f"/><ellipse cx="444" cy="98" rx="30" ry="12" fill="#0003"/><path d="M440 94c-26-34-30-44-30-54a30 30 0 0160 0c0 10-4 20-30 54z" fill="#d42f1a"/><path d="M440 10a30 30 0 0130 30c0 10-4 20-30 54z" fill="#a82212"/><circle cx="440" cy="40" r="11" fill="#fff"/></svg></div><h3>Duress LoRaWAN</h3><p>Browser application that gives administrators real-time device locations and location history.</p><p class="small">TypeScript, React, Tailwind CSS, React-Konva, Firebase</p><details><summary>What I did</summary><ul><li>Owned frontend architecture: selected technologies, defined conventions and set up CI/CD.</li><li>Built live location views and history screens with 2D overlays on floor-plan images.</li><li>Reviewed code, mentored interns, and wrote unit tests and documentation.</li><li>Worked with the Product Owner and design team on the roadmap.</li><li>Team of 5, 7/2023 to 2024.</li></ul></details></article>
+  <article><div class="pic" data-model="plugin" data-label="3D data table with a settings form in front"><svg viewBox="0 0 600 360" class="flat" aria-hidden="true"><path fill="#34343a" d="M0 0h600v360H0z"/><path fill="#2a2a2f" d="M0 360L600 120v240z"/><rect x="62" y="52" width="400" height="260" rx="8" fill="#0005"/><rect x="50" y="40" width="400" height="260" rx="8" fill="#f1efeb"/><path fill="#cdb083" d="M50 48a8 8 0 018-8h384a8 8 0 018 8v26H50z"/>
+      <g fill="#d9d5cd"><path d="M70 92h360v26H70z"/></g><g stroke="#d9d5cd" stroke-width="2"><path d="M70 152h360M70 186h360M70 220h360M70 254h360M160 92v190M270 92v190M350 92v190"/></g>
+      <g fill="#8d887e"><path d="M80 102h50v7H80zM172 102h60v7h-60zM282 102h40v7h-40zM80 132h60v7H80zM172 132h80v7h-80zM80 166h46v7H80zM172 166h66v7h-66zM80 200h56v7H80zM172 200h74v7h-74zM80 234h40v7H80zM172 234h60v7h-60z"/></g><g fill="#a98b5b"><path d="M282 128h50v14h-50zM282 162h34v14h-34zM282 196h50v14h-50zM282 230h42v14h-42z"/></g>
+      <rect x="352" y="112" width="206" height="216" rx="8" fill="#0005"/><rect x="342" y="102" width="206" height="216" rx="8" fill="#fff"/><g fill="#34343a"><path d="M360 122h90v10h-90z"/></g><g fill="none" stroke="#a7a299" stroke-width="2"><rect x="360" y="148" width="170" height="28" rx="4"/><rect x="360" y="188" width="170" height="28" rx="4"/></g><path d="M508 158l6 7 6-7M508 198l6 7 6-7" fill="none" stroke="#34343a" stroke-width="3"/><rect x="360" y="232" width="40" height="20" rx="10" fill="#a98b5b"/><circle cx="390" cy="242" r="8" fill="#fff"/><path fill="#c9c4ba" d="M410 238h80v8h-80z"/><rect x="450" y="272" width="80" height="30" rx="4" fill="#1c1c1f"/></svg></div><h3>Kintone plug-ins</h3><p>Custom screens, data views and business workflows for customers of a cloud business-application platform.</p><p class="small">TypeScript, Kintone JS and REST API, Kintone UI Component, Webpack, Vitest, GitHub Actions</p><details><summary>What I did</summary><ul><li>Developed over 30 customer plug-ins.</li><li>Built reusable components for the plug-in Design System.</li><li>Improved rendering performance and maintainability of existing plug-ins.</li><li>Turned customer requirements into functional specifications and user guides.</li><li>Cybozu Vietnam, 2024 to present.</li></ul></details></article>
+  <article><div class="pic" data-model="shop" data-label="3D laptop and phone showing an online shop"><svg viewBox="0 0 600 360" class="flat" aria-hidden="true"><path fill="#d6cfc4" d="M0 0h600v360H0z"/><path fill="#bdb3a4" d="M0 262h600v98H0z"/><path fill="#0002" d="M60 306h400l60 22H110z"/><rect x="100" y="46" width="350" height="230" rx="10" fill="#1c1c1f"/><path fill="#fff" d="M112 58h326v206H112z"/><path fill="#3a3a40" d="M60 276h430l-14 22H74z"/><path fill="#55555c" d="M60 276h430v7H60z"/>
+      <path fill="#2b2a2d" d="M112 80h326v84H112z"/><path fill="#fff" d="M130 100h110v12H130zM130 120h80v6h-80z"/><rect x="130" y="136" width="54" height="16" fill="#cdb083"/><path fill="#cdb083" d="M352 104h44v60h-44z"/><path fill="#a98b5b" d="M376 104h20v60h-20z"/><path fill="#f4f3f1" d="M364 90h20v14h-20z"/>
+      <g fill="#ece7df"><path d="M126 176h90v60h-90zM230 176h90v60h-90zM334 176h90v60h-90z"/></g><path fill="#7d776d" d="M156 192h30v44h-30z"/><path fill="#cdb083" d="M250 212a25 25 0 0150 0v24h-50z"/><path fill="#3a3a40" d="M364 188h30v48h-30z"/><g fill="#a7a299"><path d="M126 244h56v6h-56zM230 244h56v6h-56zM334 244h56v6h-56z"/></g>
+      <path fill="#0003" d="M446 326h110l14 10H460z"/><rect x="446" y="130" width="104" height="200" rx="14" fill="#1c1c1f"/><rect x="453" y="138" width="90" height="184" rx="8" fill="#fff"/><path fill="#ece7df" d="M461 156h74v84h-74z"/><path fill="#cdb083" d="M482 180h32v60h-32z"/><path fill="#a98b5b" d="M500 180h14v60h-14z"/><path fill="#1c1c1f" d="M490 168h16v12h-16zM461 252h54v7h-54z"/><path fill="#a7a299" d="M461 266h36v6h-36z"/><rect x="461" y="286" width="74" height="22" rx="4" fill="#1c1c1f"/></svg></div><h3>SmartProduct</h3><p>E-commerce and company website, responsive across browsers and devices.</p><p class="small">Next.js, Tailwind CSS, GraphQL, Strapi, PostgreSQL</p><details><summary>What I did</summary><ul><li>Built responsive, cross-browser pages and integrated GraphQL APIs from a Strapi backend.</li><li>Handled SEO optimization, testing and debugging.</li><li>Gathered requirements directly with the client.</li><li>Team of 6, 12/2021 to 6/2022.</li></ul></details></article>
+  </div>
+</div></section>
+
+<section class="years" id="experience" aria-label="Experience">
+  <article data-open data-hour="6.1" data-pan="-8" data-zoom=".78"><div><p class="year">2018</p>
+    <div class="card"><h3>University of Science, HCMC</h3><p>Information Technology, 2018 to 2021. GPA 7.88/10.</p></div></div></article>
+  <article data-open data-hour="10" data-pan="0" data-zoom=".9"><div><p class="year">2021</p>
+    <div class="card"><h3>TMA Technology Group</h3><p>Frontend Developer, 2021 to 2024</p><ul>
+      <li>Delivered three products in teams of five to six: an IoT monitoring platform, a location-tracking application and an e-commerce website.</li>
+      <li>Owned the frontend architecture of Duress LoRaWAN, including technology choices, coding conventions and the CI/CD pipeline.</li>
+      <li>Reviewed code, mentored interns, and wrote tests and documentation that shortened onboarding.</li></ul></div></div></article>
+  <article data-open data-hour="17.7" data-pan="20" data-zoom=".78"><div><p class="year">2024</p>
+    <div class="card"><h3>Cybozu Vietnam</h3><p>Frontend Developer, 2024 to present</p><ul>
+      <li>Developed over 30 customer plug-ins for Kintone, a cloud business-application platform used in Vietnam, the U.S., China and Japan.</li>
+      <li>Contributed reusable UI components to the plug-in Design System.</li>
+      <li>Optimized existing plug-ins for rendering performance and enforced clean-code standards through code review.</li>
+      <li>Analyzed customer requirements and wrote functional specifications and user guides.</li>
+      <li>Worked in Scrum with a dedicated QA team, following Japanese development processes.</li></ul>
+      <h4>AI-assisted development</h4><ul>
+      <li>Built a Claude skill, shared with the team, that seeds thousands of Kintone test records across the API’s 500-record page limit.</li>
+      <li>Built a Claude skill that generates plug-in settings screens in Figma from the kintone design system.</li>
+      <li>Use Claude Code daily, with all output reviewed before merge.</li></ul></div></div></article>
+</section>
+
+<section class="band know" id="skills"><div class="in"><h2>What I work with</h2>
+  <dl class="skills">
+    <div><dt>Core</dt><dd>React, Next.js, TypeScript, JavaScript (ES6+), HTML5, CSS3</dd></div>
+    <div><dt>State management</dt><dd>Redux Toolkit, Redux (Thunk, Saga), Context API</dd></div>
+    <div><dt>Real-time and APIs</dt><dd>WebSocket, Socket.IO, WebRTC, RESTful API, GraphQL</dd></div>
+    <div><dt>Dashboards and visualization</dt><dd>Chart.js, Konva.js, React-Konva, monitoring and alarm screens, data tables</dd></div>
+    <div><dt>UI</dt><dd>Ant Design, Material UI, Tailwind CSS, design systems, Figma</dd></div>
+    <div><dt>DevOps and tools</dt><dd>Git (GitHub, GitLab), Docker, CircleCI, GitLab CI, AWS, Firebase</dd></div>
+    <div><dt>Process</dt><dd>Scrum, Jira, Confluence, code review, unit testing</dd></div>
+    <div><dt>AI and automation</dt><dd>Claude Code, Claude Skills, MCP servers (Figma), AI-assisted code review and testing</dd></div>
+    <div><dt>Languages</dt><dd>Vietnamese (native), English (professional working proficiency)</dd></div>
+  </dl>
+</div></section>
+
+<section class="end" id="contact" data-open data-hour="21"><h2>Let’s work together</h2>
+  <p class="mail">ndkhang0512@gmail.com</p>
+  <div class="row"><a class="btn main" href="mailto:ndkhang0512@gmail.com">Write email</a><button class="btn" id="copy" type="button">Copy address</button><a class="btn" href="https://github.com/duykh4nq" target="_blank" rel="noopener">GitHub</a></div>
+  <footer><span>© 2026 Khang Nguyen Duy</span><span>Ho Chi Minh City, Vietnam</span></footer>
+</section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+
+// Cà Mau clock and time-of-day slider; city.js reads window.city.hour()
+const slider=$('#hour'); let chosen=null;
+const localMinutes=()=>{const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).split(':');return +h*60+ +m};
+const showTime=()=>{
+  const m=chosen??localMinutes(); if(chosen===null) slider.value=m;
+  const text=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  $('#time').textContent=text; slider.setAttribute('aria-valuetext',text);
+  $('#hourlabel').textContent=chosen===null?'In Cà Mau it’s now':'Cà Mau at';
+  $('#now').hidden=chosen===null;
+  document.dispatchEvent(new Event('citychange'));
+};
+window.city={hour:()=>(chosen??localMinutes())/60};
+slider.oninput=()=>{chosen=+slider.value;showTime()};
+$('#now').onclick=()=>{chosen=null;showTime();slider.focus()};
+showTime(); setInterval(showTime,20000);
+
+$('#copy').onclick=async e=>{
+  try{await navigator.clipboard.writeText('ndkhang0512@gmail.com');e.target.textContent='Copied'}
+  catch{getSelection().selectAllChildren($('.mail'));e.target.textContent='Press Ctrl or ⌘ + C'}
+  setTimeout(()=>e.target.textContent='Copy address',2500);
+};
+
+// Floor-plan demo: devices walk back and forth along waypoints
+const routes=[
+  [[70,140],[120,120],[120,205],[300,205],[300,110],[345,80]],
+  [[80,330],[100,270],[100,205],[460,205],[460,90]],
+  [[415,90],[460,130],[460,205],[450,205],[450,310],[500,320]],
+  [[220,320],[270,280],[270,205],[120,205],[120,80]],
+  [[410,320],[450,270],[450,205],[300,205],[300,90]]];
+const starts=[60,330,30,150,420];
+const room=(x,y)=>y>=180&&y<=230?'Corridor':y<180?(x<220?'Warehouse':x<380?'Lab':'Office'):(x<180?'Loading bay':x<360?'Canteen':'Control room');
+const NS='http://www.w3.org/2000/svg';
+const log=(id,text,alarm)=>{
+  const li=document.createElement('li'); if(alarm) li.className='a';
+  for(const t of [new Date().toLocaleTimeString('en-GB'),id,text]){const s=document.createElement('span');s.textContent=t;li.append(s)}
+  $('#log').prepend(li); while($('#log').children.length>5) $('#log').lastChild.remove();
+};
+const devs=routes.map((r,i)=>{
+  const seg=r.slice(1).map((p,j)=>Math.hypot(p[0]-r[j][0],p[1]-r[j][1]));
+  const g=document.createElementNS(NS,'g');
+  g.setAttribute('class','dev');g.setAttribute('role','button');g.setAttribute('tabindex','0');
+  g.innerHTML=`<circle r="32" fill="transparent"/><circle class="ring" r="20"/><circle class="dot" r="9"/><text x="15" y="-11">D-0${i+1}</text>`;
+  g.setAttribute('aria-label',`Raise an alarm on device D-0${i+1}`);
+  $('#devs').append(g);
+  const d={id:'D-0'+(i+1),r,seg,len:seg.reduce((a,b)=>a+b),d:starts[i],g,on:false,room:''};
+  d.chip=document.createElement('button');d.chip.type='button';d.chip.textContent=d.id;d.chip.onclick=()=>raise(d);$('#chips').append(d.chip);
+  g.onclick=()=>raise(d);
+  g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();raise(d)}};
+  return d;
+});
+const place=d=>{
+  let t=d.d%(2*d.len); if(t>d.len) t=2*d.len-t;
+  let j=0; while(j<d.seg.length-1&&t>d.seg[j]) t-=d.seg[j++];
+  const k=t/d.seg[j],[a,b]=[d.r[j],d.r[j+1]],x=a[0]+(b[0]-a[0])*k,y=a[1]+(b[1]-a[1])*k;
+  d.x=x;d.y=y;d.g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+  const now=room(x,y); if(d.room&&now!==d.room) log(d.id,'Entered '+now); d.room=now;
+};
+const show=()=>{
+  const n=devs.filter(d=>d.on).length;
+  $('#state').textContent=n?`${n} active alarm${n>1?'s':''}`:`${devs.length} devices online`;
+  $('#state').style.color=n?'#ff9a8b':'';
+  $('#ack').style.visibility=n?'visible':'hidden';
+  for(const d of devs) d.chip.setAttribute('aria-pressed',d.on);
+  document.dispatchEvent(new Event('planchange'));
+};
+const raise=d=>{if(d.on)return;d.on=true;d.g.classList.add('on');log(d.id,'Alarm in '+d.room,true);show()};
+$('#ack').onclick=()=>{for(const d of devs)if(d.on){d.on=false;d.g.classList.remove('on');log(d.id,'Alarm acknowledged')}show()};
+devs.forEach(place);
+window.plan={devs,raise}; // read by scene.js
+log('D-01','Online in '+devs[0].room);log('D-04','Online in '+devs[3].room);raise(devs[2]);
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let last=0;
+const step=t=>{
+  const dt=Math.min(t-last,60)/1000; last=t;
+  if(!still.matches) for(const d of devs) if(!d.on){d.d+=dt*24;place(d)}
+  requestAnimationFrame(step);
+};
+requestAnimationFrame(step);
+}
+</script>
+</body>
+</html>
