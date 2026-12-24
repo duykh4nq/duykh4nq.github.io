@@ -56,14 +56,27 @@ const ground = (y, size = 30, opacity = .4) => {
   return put(m, 0, y, 0, -Math.PI / 2);
 };
 const world = (reach, from) => {
-  const s = new T.Scene(), key = new T.DirectionalLight('#fff6e8', 2.5), rim = new T.DirectionalLight('#ffd9a0', .8);
+  const s = new T.Scene(), key = new T.DirectionalLight('#fff6e8', 1.75), rim = new T.DirectionalLight('#ffd9a0', .8);
   key.position.set(...from); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
   Object.assign(key.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: .5, far: 40 });
   key.shadow.normalBias = .03; key.shadow.radius = 5;
   rim.position.set(6, 3, -5);
-  s.add(new T.HemisphereLight('#ffffff', '#5b5348', 1.35), key, rim);
+  s.environment = env;
+  s.add(new T.HemisphereLight('#ffffff', '#5b5348', .3), key, rim);
   return s;
 };
+
+/* ---------- Soft studio light reflected by every material ---------- */
+const env = (() => {
+  const s = new T.Scene(), g = new T.SphereGeometry(10, 32, 24), p = g.attributes.position, col = [], c = new T.Color();
+  const lo = new T.Color('#5d5348'), mid = new T.Color('#ffe9d2'), hi = new T.Color('#9cc7ee');
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 10; y < 0 ? c.lerpColors(mid, lo, Math.min(1, -y * 4)) : c.lerpColors(mid, hi, Math.min(1, y * 1.6)); col.push(c.r, c.g, c.b); }
+  g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+  s.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
+  const lampAt = (x, y, z, w, h, k) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(k, k, k * .92), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+  lampAt(-5, 6, 4, 4, 3, 7); lampAt(6, 3, 5, 1.5, 5, 4);
+  const pm = new T.PMREMGenerator(R), t = pm.fromScene(s, .03).texture; pm.dispose(); return t;
+})();
 
 /* ---------- One WebGL context, copied into a 2D canvas per view ---------- */
 const views = [];
@@ -251,7 +264,7 @@ const project = host => {
 
 /* ---------- Start ---------- */
 document.body.classList.add('has3d');
-window.makeCity({ T, R, view, box, cyl, ball, mesh, put, group, mat, distance, still });
+window.makeCity({ T, R, env, view, box, cyl, ball, mesh, put, group, mat, distance, still });
 if (window.plan) building(window.plan);
 document.querySelectorAll('.pic').forEach(project);
 new T.TextureLoader().load('portrait.jpg', hero, undefined, () => {}); // on failure the flat photo stays
